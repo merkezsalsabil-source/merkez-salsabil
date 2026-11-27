@@ -1814,3 +1814,19 @@ button:active, .nav-contact:active, .line-link:active { scale: .97; }
 /* Mots affichés selon la disposition (grille à côté sur grand écran, en dessous sur petit) */
 .only-narrow { display: none; }
 @media (max-width: 760px) { .only-wide { display: none; } .only-narrow { display: inline; } }
+
+/* Page Soutenir : deuxième partie « Soutien mensuel et parrainage » */
+.support-monthly { padding-top: clamp(64px, 8vw, 104px); }
+.support-monthly-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 56px); margin-top: clamp(26px, 3.4vw, 40px); padding: clamp(26px, 3.6vw, 46px); border: 1px solid rgba(224,206,166,.2); border-radius: 24px; color: #f1e9d8; background: linear-gradient(150deg, #33312a, #25241f); box-shadow: 0 20px 46px rgba(37,36,31,.18); }
+.support-monthly-copy p { max-width: 560px; margin: 0; color: #cfc6b4; font-size: 15px; line-height: 1.85; }
+.support-monthly-copy p + p { margin-top: 12px; color: #f1e9d8; }
+.support-monthly-cta { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 60px; padding: 0 30px; border-radius: 999px; color: #25241f; background: linear-gradient(135deg, #ead9ad, #c9ad6f); font-size: 15px; font-weight: 700; white-space: nowrap; box-shadow: 0 12px 26px rgba(0,0,0,.22); transition: transform .3s var(--ease), box-shadow .3s ease, filter .3s ease; }
+.support-monthly-cta:hover { transform: translateY(-3px); filter: brightness(1.05); box-shadow: 0 18px 32px rgba(0,0,0,.28); }
+.support-monthly-cta span { font-size: 18px; font-weight: 400; transition: transform .3s var(--ease); }
+.support-monthly-cta:hover span { transform: translate(3px, -3px); }
+.support-monthly + .support-closing { margin-top: clamp(48px, 6vw, 72px); }
+@media (max-width: 760px) {
+  .support-monthly-card { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; border-radius: 19px; }
+  .support-monthly-copy p { font-size: 14px; }
+  .support-monthly-cta { width: 100%; min-height: 58px; }
+}
