@@ -1,6 +1,25 @@
 {
   "redirects": [
-    { "source": "/programmes.html", "destination": "/enseignements.html", "permanent": false },
-    { "source": "/programmes", "destination": "/enseignements.html", "permanent": false }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "merkez-salsabil.vercel.app"
+        }
+      ],
+      "destination": "https://merkezsalsabil.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/programmes.html",
+      "destination": "/enseignements.html",
+      "permanent": false
+    },
+    {
+      "source": "/programmes",
+      "destination": "/enseignements.html",
+      "permanent": false
+    }
   ]
 }
