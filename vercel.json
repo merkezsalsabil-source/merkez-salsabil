@@ -1,4 +1,6 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/:path*",
@@ -13,12 +15,12 @@
     },
     {
       "source": "/programmes.html",
-      "destination": "/enseignements.html",
+      "destination": "/enseignements",
       "permanent": false
     },
     {
       "source": "/programmes",
-      "destination": "/enseignements.html",
+      "destination": "/enseignements",
       "permanent": false
     }
   ]
