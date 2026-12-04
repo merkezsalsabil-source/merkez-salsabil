@@ -2041,3 +2041,10 @@ button:active, .nav-contact:active, .line-link:active { scale: .97; }
   .price-tables .price-table thead th:first-child, .price-tables .price-table th[scope="row"], .price-tables .price-table-group th { padding-left: 10px; }
   .price-tables .price-table th[scope="row"] { font-size: 12px; }
 }
+/* Bloc des chiffres : alignement des nombres sur téléphone */
+.stat-sym-ghost { display: none; }
+@media (max-width: 760px) {
+  .stat, .stat:first-child { grid-template-columns: 136px minmax(0, 1fr); column-gap: 16px; }
+  .stat-value { font-size: 36px; }
+  .stats.is-in .stat-sym-ghost, .stats .stat-sym-ghost { display: inline-block; visibility: hidden; }
+}

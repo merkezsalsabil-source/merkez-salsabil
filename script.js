@@ -974,6 +974,13 @@ window.addEventListener("pagereveal", function (event) {
     visual.setAttribute("aria-hidden", "true");
     visual.style.display = "contents";
     var digitIndex = 0;
+    // Sur téléphone, un « + » invisible aligne « 10 » sur « +90 » et « +97,5 % ».
+    if (text.charAt(0) !== "+") {
+      var ghost = document.createElement("span");
+      ghost.className = "stat-sym stat-sym-ghost";
+      ghost.textContent = "+";
+      visual.appendChild(ghost);
+    }
     Array.from(text).forEach(function (character) {
       if (/[0-9]/.test(character)) {
         var column = document.createElement("span");
