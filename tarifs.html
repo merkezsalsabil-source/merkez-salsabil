@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f3ec">
-  <meta name="description" content="Consultez les grilles tarifaires, réductions fratrie et formules de sessions intensives du Merkez Salsabil.">
+  <meta name="description" content="Consultez les grilles tarifaires, réduction familiale et formules de sessions intensives du Merkez Salsabil.">
   <title>Tarifs et sessions intensives — Merkez Salsabil</title>
   <link rel="canonical" href="https://merkezsalsabil.com/tarifs">
   <meta property="og:url" content="https://merkezsalsabil.com/tarifs">
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Merkez Salsabil">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Tarifs et sessions intensives — Merkez Salsabil">
-  <meta property="og:description" content="Consultez les grilles tarifaires, réductions fratrie et formules de sessions intensives du Merkez Salsabil.">
+  <meta property="og:description" content="Consultez les grilles tarifaires, réduction familiale et formules de sessions intensives du Merkez Salsabil.">
   <meta property="og:image" content="https://merkezsalsabil.com/assets/affiches/logo-merkez-salsabil.jpg">
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,62 +68,99 @@
         <div class="section-shell">
           <div class="pricing-heading" data-reveal>
             <div><p class="section-index">04 <span>— Informations tarifaires</span></p><h2 id="pricing-title">La grille<br><span>tarifaire.</span></h2></div>
-            <p>Les formules, les tarifs et les conditions de la réduction fratrie, réunis au même endroit.</p>
+            <p>Estimez d’abord votre budget, puis retrouvez plus bas les grilles détaillées et les conditions de la réduction familiale.</p>
           </div>
-          <div class="pricing-layout pricing-layout-grid-first">
-            <div class="pricing-poster-wrap" data-reveal>
-              <p class="pricing-poster-label">La grille des formules</p>
-              <button class="pricing-poster poster-trigger" type="button" data-image="assets/affiches/grille-tarifaire.webp" data-title="Grille tarifaire mensuelle" aria-label="Agrandir la grille tarifaire">
-                <img src="assets/affiches/grille-tarifaire.webp" alt="Grille tarifaire mensuelle des cours individuels, en duo, en trio et collectifs" loading="lazy">
-                <span class="pricing-poster-cta">Consulter la grille <i aria-hidden="true">↗︎</i></span>
-              </button>
-              <p class="pricing-poster-note">Appuie sur l’affiche pour la consulter en grand format.</p>
+          <section class="calc" id="calculateur" aria-labelledby="calc-title" data-calc data-reveal>
+            <div class="calc-heading">
+              <p class="pricing-eyebrow"><span>Calculateur</span></p>
+              <h3 id="calc-title">Estimez votre<br><span>budget mensuel.</span></h3>
+              <p>Ajoutez un cours par élève et par matière : pour vous, votre conjoint ou vos enfants. Le total se calcule aussitôt, réduction familiale comprise.</p>
+              <p class="calc-tables-link">Les grilles complètes sont détaillées plus bas : <a href="#grille-mensuelle">tarifs mensuels</a> et <a href="#grille-intensive">sessions intensives</a>.</p>
             </div>
+            <div class="calc-lines" data-calc-lines></div>
+            <button class="calc-add" type="button" data-calc-add><span aria-hidden="true">+</span> Ajouter un cours</button>
+            <div class="calc-result" aria-live="polite">
+              <div class="calc-rows" data-calc-rows></div>
+              <div class="calc-total"><span>Total estimé par mois</span><strong data-calc-total>0 €</strong></div>
+              <p class="calc-once" data-calc-once></p>
+              <p class="calc-sponsor">Vous payez les cours d’un proche, d’un ami ou d’un élève qui n’en a pas les moyens ? Choisissez « Autre personne » dans « Pour qui ». Pour aider un élève de façon régulière, découvrez aussi le <a href="/soutenir#soutien-mensuel">soutien mensuel et parrainage</a>.</p>
+              <p class="calc-note">Estimation indicative, établie à partir de la grille en vigueur. Le montant définitif est confirmé par le secrétariat.</p>
+              <a class="calc-cta" href="/inscription">S’inscrire <span aria-hidden="true">↗︎</span></a>
+            </div>
+          </section>
 
+
+
+          <div class="price-tables">
+            <div class="price-table-wrap" id="grille-mensuelle" data-reveal>
+              <p class="pricing-poster-label">Tarifs mensuels · par élève</p>
+              <div class="price-table-scroll">
+                <table class="price-table">
+                  <caption class="sr-only">Grille tarifaire mensuelle par élève, selon le nombre d’heures par semaine et la formule</caption>
+                  <thead><tr><th scope="col">Volume</th><th scope="col">Individuel</th><th scope="col">Duo</th><th scope="col">Trio</th><th scope="col">En classe<small>4 élèves et +</small></th></tr></thead>
+                  <tbody><tr><th scope="row">1 h<small>par semaine</small></th><td>30&nbsp;€</td><td>25&nbsp;€</td><td>20&nbsp;€</td><td>15&nbsp;€</td></tr><tr><th scope="row">2 h<small>par semaine</small></th><td>55&nbsp;€</td><td>45&nbsp;€</td><td>38&nbsp;€</td><td>28&nbsp;€</td></tr><tr><th scope="row">3 h<small>par semaine</small></th><td>80&nbsp;€</td><td>65&nbsp;€</td><td>55&nbsp;€</td><td>40&nbsp;€</td></tr><tr><th scope="row">4 h<small>par semaine</small></th><td>100&nbsp;€</td><td>80&nbsp;€</td><td>70&nbsp;€</td><td>50&nbsp;€</td></tr></tbody>
+                </table>
+              </div>
+              <p class="price-table-note">Au-delà de 4 heures par semaine, un devis est établi (en dehors des sessions intensives).</p>
+              <button class="price-table-poster poster-trigger" type="button" data-image="assets/affiches/grille-tarifaire.webp" data-title="Grille tarifaire mensuelle">Voir l’affiche de la grille <span aria-hidden="true">↗︎</span></button>
+            </div>
+            <div class="price-table-wrap price-table-intensive" id="grille-intensive" data-reveal>
+              <p class="pricing-poster-label">Exemple de tarifs intensifs · par élève et par mois</p>
+              <div class="price-table-scroll">
+                <table class="price-table">
+                  <caption class="sr-only">Exemple de tarifs mensuels des sessions intensives, par élève</caption>
+                  <thead><tr><th scope="col">Rythme</th><th scope="col">Individuel</th><th scope="col">Duo</th><th scope="col">Trio</th><th scope="col">En classe<small>4 élèves et +</small></th></tr></thead>
+                  <tbody><tr class="price-table-group"><th scope="rowgroup" colspan="5">5 jours par semaine</th></tr><tr><th scope="row">2 h / jour<small>10 h / semaine</small></th><td>200&nbsp;€</td><td>160&nbsp;€</td><td>140&nbsp;€</td><td>100&nbsp;€</td></tr><tr><th scope="row">3 h / jour<small>15 h / semaine</small></th><td>285&nbsp;€</td><td>230&nbsp;€</td><td>200&nbsp;€</td><td>150&nbsp;€</td></tr><tr><th scope="row">4 h / jour<small>20 h / semaine</small></th><td>360&nbsp;€</td><td>290&nbsp;€</td><td>250&nbsp;€</td><td>190&nbsp;€</td></tr></tbody><tbody><tr class="price-table-group"><th scope="rowgroup" colspan="5">7 jours par semaine</th></tr><tr><th scope="row">2 h / jour<small>14 h / semaine</small></th><td>270&nbsp;€</td><td>215&nbsp;€</td><td>190&nbsp;€</td><td>135&nbsp;€</td></tr><tr><th scope="row">3 h / jour<small>21 h / semaine</small></th><td>400&nbsp;€</td><td>315&nbsp;€</td><td>280&nbsp;€</td><td>200&nbsp;€</td></tr><tr><th scope="row">4 h / jour<small>28 h / semaine</small></th><td>520&nbsp;€</td><td>410&nbsp;€</td><td>360&nbsp;€</td><td>260&nbsp;€</td></tr></tbody>
+                </table>
+              </div>
+              <p class="price-table-note">Exemple pour certains programmes intensifs ; le tarif définitif est établi sur devis.</p>
+              <button class="price-table-poster poster-trigger" type="button" data-image="assets/affiches/sessions-intensives-tarifs-mensuels.webp" data-title="Sessions intensives — tarifs mensuels">Voir l’affiche des sessions intensives <span aria-hidden="true">↗︎</span></button>
+            </div>
+          </div>
+
+          <div class="pricing-infos">
             <article class="pricing-announcement" data-reveal>
               <div class="pricing-sibling">
                 <div class="pricing-sibling-heading">
                   <span class="pricing-icon-round pricing-alert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/><path d="M12 7v6M12 17h.01"/></svg></span>
-                  <div><h4>Réduction fratrie</h4><p>Pour les nouveaux comme pour les anciens élèves.</p></div>
+                  <div><h4>Réduction familiale</h4><p>Pour un couple, avec ou sans enfants, et ses enfants. Nouveaux comme anciens élèves.</p></div>
                 </div>
                 <ul class="pricing-discounts">
-                  <li><span>2 enfants inscrits</span><strong>−5&nbsp;%</strong></li>
-                  <li><span>3 enfants inscrits</span><strong>−7,5&nbsp;%</strong></li>
-                  <li><span>4 enfants inscrits ou plus</span><strong>−10&nbsp;%</strong></li>
+                  <li><span>2 membres de la famille inscrits</span><strong>−5&nbsp;%</strong></li>
+                  <li><span>3 membres de la famille inscrits</span><strong>−7,5&nbsp;%</strong></li>
+                  <li><span>4 membres ou plus</span><strong>−10&nbsp;%</strong></li>
                 </ul>
               </div>
 
               <p class="pricing-dua">Nous demandons à Allah <span lang="ar" dir="rtl">سبحانه وتعالى</span> de mettre <strong>la bénédiction dans cet enseignement</strong> et de nous permettre de continuer à transmettre la langue arabe, le Coran et les sciences islamiques dans les meilleures conditions.</p>
             </article>
+            <aside class="pricing-fees" id="frais-inscription" aria-labelledby="pricing-fees-title" data-reveal>
+              <div class="pricing-fees-heading">
+                <span class="pricing-fees-mark" aria-hidden="true"></span>
+                <div>
+                  <p class="pricing-eyebrow">À prévoir lors de l’inscription</p>
+                  <h3 id="pricing-fees-title">Les frais complémentaires.</h3>
+                </div>
+              </div>
+              <div class="pricing-fees-grid">
+                <div class="pricing-fee-item">
+                  <span class="pricing-fee-amount">5 €</span>
+                  <p><strong>Frais d’inscription</strong><br>Par élève, uniquement lors de la première inscription.</p>
+                </div>
+                <div class="pricing-fee-item">
+                  <span class="pricing-fee-amount">10 €</span>
+                  <p><strong>Support pédagogique arabe</strong><br>Participation obligatoire de 10 € par élève ou par famille, selon la formule retenue, pour les programmes utilisant un support officiel comme Al-Furqan ou Nūr al-Bayān. Les Tomes de Médine ne sont pas concernés.</p>
+                </div>
+              </div>
+              <a class="pricing-fees-link" href="/reglement-interieur">Lire le règlement intérieur avant de s’inscrire <span aria-hidden="true">↗︎</span></a>
+            </aside>
           </div>
-
-          <aside class="pricing-fees" id="frais-inscription" aria-labelledby="pricing-fees-title" data-reveal>
-            <div class="pricing-fees-heading">
-              <span class="pricing-fees-mark" aria-hidden="true">✦</span>
-              <div>
-                <p class="pricing-eyebrow">À prévoir lors de l’inscription</p>
-                <h3 id="pricing-fees-title">Les frais complémentaires.</h3>
-              </div>
-            </div>
-            <div class="pricing-fees-grid">
-              <div class="pricing-fee-item">
-                <span class="pricing-fee-amount">5 €</span>
-                <p><strong>Frais d’inscription</strong><br>Par élève, uniquement lors de la première inscription.</p>
-              </div>
-              <div class="pricing-fee-item">
-                <span class="pricing-fee-amount">10 €</span>
-                <p><strong>Support pédagogique arabe</strong><br>Participation obligatoire de 10 € par élève ou par famille, selon la formule retenue, pour les programmes utilisant un support officiel comme Al-Furqan ou Nūr al-Bayān. Les Tomes de Médine ne sont pas concernés.</p>
-              </div>
-            </div>
-            <a class="pricing-fees-link" href="/reglement-interieur">Lire le règlement intérieur avant de s’inscrire <span aria-hidden="true">↗︎</span></a>
-          </aside>
 
           <div class="intensive-program" aria-labelledby="intensive-title">
             <div class="intensive-heading" data-reveal>
               <p class="intensive-eyebrow">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V6M16 19v-5M22 19V3M2 19h21"/></svg>
                 <span>Sessions intensives</span>
-                <svg class="intensive-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.7 6.1L21 5.5l-2.6 6.3L24 14l-6.2 2.4 2.4 6.1-6.2-2.8L12 26l-2-6.3-6.2 2.8 2.4-6.1L0 14l5.6-2.2L3 5.5l6.3 2.6L12 2Z" transform="translate(1 -2) scale(.92)"/></svg>
               </p>
               <h3 id="intensive-title">Un accompagnement personnalisé<br><span>pour progresser rapidement.</span></h3>
               <p>Le Merkez Salsabil propose des <strong>sessions intensives de formation</strong> destinées aux personnes souhaitant approfondir leurs connaissances et progresser rapidement grâce à un programme adapté à leurs besoins.</p>
@@ -165,12 +202,12 @@
                 <section class="intensive-quote">
                   <h4>Des tarifs adaptés à chaque projet</h4>
                   <p>Les tarifs varient selon le volume horaire, le format choisi et la durée de la formation. <strong>Chaque demande fait l’objet d’un devis personnalisé</strong>, afin de proposer une formule adaptée aux besoins de l’élève.</p>
-                  <p>La grille <span class="only-wide">ci-contre</span><span class="only-narrow">ci-dessous</span> est donnée à titre d’exemple : elle présente les tarifs de certains programmes intensifs.</p>
+                  <p>La grille des sessions intensives, plus haut, est donnée à titre d’exemple : elle présente les tarifs de certains programmes intensifs.</p>
                 </section>
 
                 <p class="intensive-family-note">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4.5 4.5 0 0 0-9 0V20M11.5 11a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM18 8h4M20 6v4"/></svg>
-                  La réduction fratrie indiquée ci-dessus <strong>s’applique également aux sessions intensives.</strong>
+                  La réduction familiale indiquée ci-dessus <strong>s’applique également aux sessions intensives.</strong>
                 </p>
 
                 <div class="intensive-contact">
@@ -179,15 +216,8 @@
                 </div>
               </div>
 
-              <div class="intensive-poster-wrap" data-reveal>
-                <p class="pricing-poster-label">Exemple de tarifs hebdomadaires</p>
-                <button class="pricing-poster intensive-poster poster-trigger" type="button" data-image="assets/affiches/sessions-intensives-tarifs-hebdomadaires.webp" data-title="Sessions intensives — tarifs hebdomadaires" aria-label="Agrandir les tarifs des sessions intensives">
-                  <img src="assets/affiches/sessions-intensives-tarifs-hebdomadaires.webp" alt="Grille tarifaire des sessions intensives : formules cinq ou sept jours par semaine, en individuel, duo, trio et collectif" loading="lazy">
-                  <span class="pricing-poster-cta">Voir l’exemple de tarifs <i aria-hidden="true">↗︎</i></span>
-                </button>
-                <p class="pricing-poster-note">Exemple pour certains programmes intensifs ; le tarif définitif est établi sur devis. Clique sur l’affiche pour la consulter en grand format.</p>
-              </div>
             </div>
+
           </div>
         </div>
       </section>

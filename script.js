@@ -1051,3 +1051,269 @@ window.addEventListener("pagereveal", function (event) {
   });
   refresh();
 })();
+
+/* Accueil : dernières vidéos de la chaîne YouTube, lues via /api/youtube (mise à jour automatique). */
+(function () {
+  "use strict";
+  var section = document.querySelector("[data-videos]");
+  if (!section) return;
+  var grid = section.querySelector("[data-video-grid]");
+  var fallback = section.querySelector("[data-videos-fallback]");
+  var dateFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+
+  function showFallback() {
+    if (grid) grid.hidden = true;
+    if (fallback) fallback.hidden = false;
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function card(video) {
+    var article = el("article", "video-card");
+    var media = el("div", "video-media");
+    var image = el("img");
+    image.src = "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg";
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    media.appendChild(image);
+    if (video.short) media.appendChild(el("span", "video-badge", "Short"));
+    var play = el("button", "video-play");
+    play.type = "button";
+    play.setAttribute("aria-label", "Lire la vidéo : " + video.title);
+    play.addEventListener("click", function () {
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(video.id) + "?autoplay=1&rel=0";
+      frame.title = video.title;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      media.replaceChildren(frame);
+    });
+    media.appendChild(play);
+    article.appendChild(media);
+    var title = el("h3", "video-title");
+    var link = el("a", "", video.title);
+    link.href = video.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    title.appendChild(link);
+    article.appendChild(title);
+    var date = new Date(video.published);
+    if (!isNaN(date)) {
+      var time = el("time", "video-date", dateFormat.format(date));
+      time.dateTime = video.published;
+      article.appendChild(time);
+    }
+    return article;
+  }
+
+  fetch("/api/youtube", { headers: { "Accept": "application/json" } })
+    .then(function (response) { return response.ok ? response.json() : Promise.reject(response.status); })
+    .then(function (data) {
+      var videos = (data && data.videos) || [];
+      if (!videos.length || !grid) { showFallback(); return; }
+      grid.replaceChildren.apply(grid, videos.map(card));
+    })
+    .catch(showFallback);
+})();
+
+/* Prochaine rentrée : les cours démarrent le 1er et le 16 de chaque mois. */
+(function () {
+  "use strict";
+  var targets = document.querySelectorAll("[data-next-start-text]");
+  if (!targets.length) return;
+  var today = new Date();
+  var next = today.getDate() < 16
+    ? new Date(today.getFullYear(), today.getMonth(), 16)
+    : new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  var label = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" }).format(next);
+  Array.prototype.forEach.call(targets, function (target) {
+    target.textContent = "";
+    target.appendChild(document.createTextNode("Prochaine rentrée : "));
+    var strong = document.createElement("strong");
+    strong.textContent = label;
+    target.appendChild(strong);
+  });
+})();
+
+/* Bouton flottant « Nous écrire » (téléphone et tablette) : accès direct aux secrétariats. */
+(function () {
+  "use strict";
+  if (/\/contact$/.test(window.location.pathname)) return;
+  var TELEGRAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4.25 17.8 19c-.24 1.04-.87 1.3-1.76.8l-4.9-3.62-2.37 2.28c-.26.27-.48.49-.98.49l.35-4.99 9.1-8.23c.4-.35-.09-.55-.62-.2L5.37 12.7.55 11.2c-1.05-.33-1.07-1.05.22-1.56L19.6 2.4c.87-.32 1.63.2 1.4 1.85Z"/></svg>';
+  var PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  var CHAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
+  var wrap = document.createElement("div");
+  wrap.className = "fx-contact";
+  wrap.innerHTML =
+    '<div class="fx-contact-panel" id="fx-contact-panel" role="menu" aria-label="Écrire au secrétariat">' +
+      '<p class="fx-contact-title">Écrire au secrétariat</p>' +
+      '<a role="menuitem" href="https://wa.me/201093014704" target="_blank" rel="noopener noreferrer"><span class="fx-contact-icon">' + PHONE + '</span><span><strong>Hommes · WhatsApp</strong><small>+20 109 301 4704</small></span></a>' +
+      '<a role="menuitem" href="https://t.me/Merkez_Salsabil_Abou_UbeydiLlah" target="_blank" rel="noopener noreferrer"><span class="fx-contact-icon">' + TELEGRAM + '</span><span><strong>Hommes · Telegram</strong><small>Secrétariat hommes</small></span></a>' +
+      '<a role="menuitem" class="is-women" href="https://t.me/Merkez_Salsabil_Nissa" target="_blank" rel="noopener noreferrer"><span class="fx-contact-icon">' + TELEGRAM + '</span><span><strong>Femmes · Telegram</strong><small>Secrétariat femmes</small></span></a>' +
+    '</div>' +
+    '<button class="fx-contact-toggle" type="button" aria-expanded="false" aria-controls="fx-contact-panel">' + CHAT + '<span>Nous écrire</span></button>';
+  document.body.appendChild(wrap);
+  var toggle = wrap.querySelector(".fx-contact-toggle");
+  function setOpen(open) {
+    wrap.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  toggle.addEventListener("click", function (event) {
+    event.stopPropagation();
+    setOpen(!wrap.classList.contains("is-open"));
+  });
+  document.addEventListener("click", function (event) { if (!wrap.contains(event.target)) setOpen(false); });
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape") setOpen(false); });
+})();
+
+/* Page Tarifs : calculateur de budget mensuel, d'après la grille tarifaire en vigueur. */
+(function () {
+  "use strict";
+  var root = document.querySelector("[data-calc]");
+  if (!root) return;
+
+  // Grille mensuelle (par élève) : 1 à 4 heures par semaine.
+  var MONTHLY = { individuel: [30, 55, 80, 100], duo: [25, 45, 65, 80], trio: [20, 38, 55, 70], classe: [15, 28, 40, 50] };
+  // Sessions intensives (par élève et par mois) : [jours par semaine][heures par jour].
+  var INTENSIVE = {
+    5: { 2: { individuel: 200, duo: 160, trio: 140, classe: 100 }, 3: { individuel: 285, duo: 230, trio: 200, classe: 150 }, 4: { individuel: 360, duo: 290, trio: 250, classe: 190 } },
+    7: { 2: { individuel: 270, duo: 215, trio: 190, classe: 135 }, 3: { individuel: 400, duo: 315, trio: 280, classe: 200 }, 4: { individuel: 520, duo: 410, trio: 360, classe: 260 } }
+  };
+  var SIBLINGS = [[4, 0.10], [3, 0.075], [2, 0.05]];
+
+  var PEOPLE = [["moi", "Moi-même"], ["conjoint", "Mon conjoint / ma conjointe"], ["enfant1", "Enfant 1"], ["enfant2", "Enfant 2"], ["enfant3", "Enfant 3"], ["enfant4", "Enfant 4"], ["enfant5", "Enfant 5"], ["autre1", "Autre personne 1"], ["autre2", "Autre personne 2"], ["autre3", "Autre personne 3"]];
+  var SUBJECTS = [["arabe", "Langue arabe"], ["coran", "Coran (lecture, tajwīd)"], ["memorisation", "Mémorisation du Coran"], ["aqida", "ʿAqīdah (croyance)"], ["oral", "Expression orale"]];
+  var FORMATS = [["individuel", "Individuel"], ["duo", "Duo"], ["trio", "Trio"], ["classe", "En classe (4 élèves et +)"]];
+  var RHYTHMS = [["w1", "1 h par semaine"], ["w2", "2 h par semaine"], ["w3", "3 h par semaine"], ["w4", "4 h par semaine"], ["w5", "5 h ou plus par semaine"],
+    ["i5-2", "Intensif · 2 h/jour, 5 j/sem."], ["i5-3", "Intensif · 3 h/jour, 5 j/sem."], ["i5-4", "Intensif · 4 h/jour, 5 j/sem."],
+    ["i7-2", "Intensif · 2 h/jour, 7 j/sem."], ["i7-3", "Intensif · 3 h/jour, 7 j/sem."], ["i7-4", "Intensif · 4 h/jour, 7 j/sem."]];
+
+  var list = root.querySelector("[data-calc-lines]");
+  var rowsBox = root.querySelector("[data-calc-rows]");
+  var totalBox = root.querySelector("[data-calc-total]");
+  var onceBox = root.querySelector("[data-calc-once]");
+  var euroWhole = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  var euroCents = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var money = { format: function (value) { return (Math.round(value * 100) % 100 === 0 ? euroWhole : euroCents).format(value); } };
+  var counter = 0;
+
+  function label(options, value) {
+    for (var i = 0; i < options.length; i += 1) if (options[i][0] === value) return options[i][1];
+    return value;
+  }
+
+  function field(name, text, options, value) {
+    counter += 1;
+    var id = "calc-" + name + "-" + counter;
+    var wrap = document.createElement("label");
+    wrap.className = "calc-field";
+    wrap.setAttribute("for", id);
+    var caption = document.createElement("span");
+    caption.textContent = text;
+    var select = document.createElement("select");
+    select.id = id;
+    select.name = name;
+    options.forEach(function (option) {
+      var node = document.createElement("option");
+      node.value = option[0];
+      node.textContent = option[1];
+      if (option[0] === value) node.selected = true;
+      select.appendChild(node);
+    });
+    wrap.appendChild(caption);
+    wrap.appendChild(select);
+    return wrap;
+  }
+
+  function addLine(values) {
+    values = values || {};
+    var line = document.createElement("div");
+    line.className = "calc-line";
+    line.appendChild(field("person", "Pour qui", PEOPLE, values.person || "moi"));
+    line.appendChild(field("subject", "Matière", SUBJECTS, values.subject || "arabe"));
+    line.appendChild(field("format", "Formule", FORMATS, values.format || "individuel"));
+    line.appendChild(field("rhythm", "Rythme", RHYTHMS, values.rhythm || "w1"));
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "calc-remove";
+    remove.setAttribute("aria-label", "Retirer ce cours");
+    remove.textContent = "×";
+    remove.addEventListener("click", function () { line.remove(); update(); });
+    line.appendChild(remove);
+    line.addEventListener("change", update);
+    list.appendChild(line);
+    update();
+  }
+
+  function price(format, rhythm) {
+    if (rhythm.charAt(0) === "w") {
+      var hours = Number(rhythm.slice(1));
+      if (hours > 4) return null;
+      return { monthly: MONTHLY[format][hours - 1], weekly: null };
+    }
+    var parts = rhythm.slice(1).split("-");
+    return { monthly: INTENSIVE[parts[0]][parts[1]][format] };
+  }
+
+  function row(text, amount, className) {
+    var node = document.createElement("div");
+    node.className = "calc-row" + (className ? " " + className : "");
+    var left = document.createElement("span");
+    left.textContent = text;
+    var right = document.createElement("strong");
+    right.textContent = amount;
+    node.appendChild(left);
+    node.appendChild(right);
+    return node;
+  }
+
+  function update() {
+    var lines = Array.prototype.slice.call(list.querySelectorAll(".calc-line"));
+    var rows = [];
+    var total = 0;
+    var childrenTotal = 0;
+    var children = {};
+    var students = {};
+    var quote = false;
+    lines.forEach(function (line) {
+      var v = {};
+      line.querySelectorAll("select").forEach(function (select) { v[select.name] = select.value; });
+      students[v.person] = true;
+      // Réduction familiale : moi, mon conjoint et mes enfants (pas les « autres personnes »).
+      var isFamily = v.person.indexOf("autre") !== 0;
+      if (isFamily) children[v.person] = true;
+      var text = label(PEOPLE, v.person) + " · " + label(SUBJECTS, v.subject) + " · " + label(FORMATS, v.format).replace(" (4 élèves et +)", "") + ", " + label(RHYTHMS, v.rhythm).replace("Intensif · ", "intensif ");
+      var p = price(v.format, v.rhythm);
+      if (!p) { quote = true; rows.push(row(text, "Sur devis", "is-quote")); return; }
+      total += p.monthly;
+      if (isFamily) childrenTotal += p.monthly;
+      rows.push(row(text, money.format(p.monthly)));
+    });
+    var count = Object.keys(children).length;
+    var rate = 0;
+    SIBLINGS.forEach(function (step) { if (!rate && count >= step[0]) rate = step[1]; });
+    if (rate && childrenTotal) {
+      var discount = Math.round(childrenTotal * rate * 100) / 100;
+      total -= discount;
+      rows.push(row("Réduction familiale (" + count + " membres de la famille, −" + String(rate * 100).replace(".", ",") + " %)", "−" + money.format(discount), "is-discount"));
+    }
+    rowsBox.replaceChildren.apply(rowsBox, rows);
+    totalBox.textContent = money.format(total) + (quote ? " + devis" : "");
+    var n = Object.keys(students).length;
+    onceBox.textContent = n ? "À prévoir une seule fois : frais d’inscription de 5 € par élève (" + money.format(5 * n) + " pour " + n + " élève" + (n > 1 ? "s" : "") + "), et 10 € de support pédagogique par élève ou par famille pour les programmes qui en utilisent un." : "";
+    var removes = list.querySelectorAll(".calc-remove");
+    Array.prototype.forEach.call(removes, function (button) { button.disabled = removes.length === 1; });
+  }
+
+  root.querySelector("[data-calc-add]").addEventListener("click", function () {
+    var last = list.querySelector(".calc-line:last-child select[name=person]");
+    addLine({ person: last ? last.value : "moi" });
+  });
+  addLine();
+})();
